@@ -1,0 +1,103 @@
+{
+  "name": "testnova-vscode-extension",
+  "displayName": "TestNova",
+  "description": "Generate unit tests and test cases directly in VS Code using the TestNova API.",
+  "version": "1.0.0",
+  "publisher": "testnova",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Testing",
+    "Other"
+  ],
+  "activationEvents": [
+    "onCommand:testnova.generateTests",
+    "onCommand:testnova.generateFromSelection"
+  ],
+  "main": "./extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "testnova.generateTests",
+        "title": "Generate Unit Tests",
+        "category": "TestNova"
+      },
+      {
+        "command": "testnova.generateFromSelection",
+        "title": "Generate Tests from Selection",
+        "category": "TestNova"
+      }
+    ],
+    "menus": {
+      "explorer/context": [
+        {
+          "command": "testnova.generateTests",
+          "group": "navigation@50"
+        }
+      ],
+      "editor/context": [
+        {
+          "submenu": "testnova.submenu",
+          "group": "navigation@50"
+        }
+      ],
+      "testnova.submenu": [
+        {
+          "command": "testnova.generateTests",
+          "group": "1_generate"
+        },
+        {
+          "command": "testnova.generateFromSelection",
+          "group": "2_generate"
+        }
+      ]
+    },
+    "submenus": [
+      {
+        "id": "testnova.submenu",
+        "label": "TestNova"
+      }
+    ],
+    "configuration": {
+      "title": "TestNova",
+      "properties": {
+        "testnova.apiUrl": {
+          "type": "string",
+          "default": "https://testnovatool.vercel.app/api/generate-tests",
+          "description": "Legacy TestNova API endpoint used as fallback if auth settings are not configured."
+        },
+        "testnova.apiBaseUrl": {
+          "type": "string",
+          "default": "https://testnovatool.vercel.app",
+          "description": "Base URL for TestNova AI API."
+        },
+        "testnova.token": {
+          "type": "string",
+          "default": "",
+          "description": "JWT token used for authenticated TestNova API requests."
+        },
+        "testnova.email": {
+          "type": "string",
+          "default": "",
+          "description": "Account email used to auto-login when token is not provided."
+        },
+        "testnova.password": {
+          "type": "string",
+          "default": "",
+          "description": "Account password used to auto-login when token is not provided."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "lint": "echo \"No lint configured\"",
+    "test": "echo \"No tests configured\""
+  },
+  "dependencies": {
+    "axios": "^1.7.9"
+  },
+  "devDependencies": {
+    "@types/vscode": "^1.85.0"
+  }
+}
